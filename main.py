@@ -51,8 +51,9 @@ def main():
     model.train()
     for x_batch, y_batch, treatment_batch in train_loader:
         # Loop through prediction tasks/arms to calculate loss
-        preds = model(x_batch)
         for i_arm in range(n_arms):
+            # Recompute predictions, since the previous arm's update changed the weights in place
+            preds = model(x_batch)
             mask = (treatment_batch == i_arm)
 
             loss = criterion(preds[i_arm][mask], y_batch[mask])

@@ -2,7 +2,7 @@ from sklearn.metrics import auc
 from lifelines import KaplanMeierFitter
 from lifelines.utils import restricted_mean_survival_time
 from scipy.stats import spearmanr
-from treatment_effect import get_responder_mask
+from utils.treatment_effect import get_responder_mask
 import numpy as np
 
 
